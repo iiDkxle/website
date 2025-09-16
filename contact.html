@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - BC Roleplay</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .chat-container {
+      max-width: 600px;
+      margin: 2rem auto;
+      border: 1px solid #444;
+      border-radius: 1rem;
+      padding: 1rem;
+      background: #1f2937;
+      color: white;
+    }
+    .chat-messages {
+      max-height: 400px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+    }
+    .chat-message {
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+      border-radius: 0.5rem;
+      word-wrap: break-word;
+    }
+    .user-message { background: #3b82f6; text-align: right; }
+    .bot-message { background: #374151; }
+    .chat-input { display: flex; gap: 0.5rem; }
+    .chat-input input {
+      flex: 1; padding: 0.5rem; border-radius: 0.5rem; border: none;
+    }
+    .chat-input button {
+      padding: 0.5rem 1rem; border-radius: 0.5rem;
+      background: #3b82f6; color: white; border: none; cursor: pointer;
+      transition: 0.2s;
+    }
+    .chat-input button:hover { background: #2563eb; transform: scale(1.05); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="departments.html">Departments</a></li>
+    <li><a href="rules.html">Rules</a></li>
+    <li><a href="apply.html">Apply</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>Contact / AI Support</h1>
+</header>
+
+<section class="chat-container">
+  <div class="chat-messages" id="chat-messages">
+    <div class="chat-message bot-message">
+      Hello! I’m your AI assistant. How can I help you today?
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chat-input" placeholder="Type your message..." />
+    <button id="send-btn">Send</button>
+  </div>
+</section>
+
+<script>
+const chatMessages = document.getElementById('chat-messages');
+const chatInput = document.getElementById('chat-input');
+const sendBtn = document.getElementById('send-btn');
+
+function appendMessage(message, className) {
+  const msgDiv = document.createElement('div');
+  msgDiv.classList.add('chat-message', className);
+  msgDiv.textContent = message;
+  chatMessages.appendChild(msgDiv);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+async function getAIReply(message) {
+  try {
+    const response = await fetch('http://localhost:3000/ai-chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message })
+    });
+    const data = await response.json();
+    return data.reply || "Sorry, the AI didn't respond.";
+  } catch (err) {
+    console.error(err);
+    return "Sorry, the AI is temporarily unavailable.";
+  }
+}
+
+async function sendMessage() {
+  const msg = chatInput.value.trim();
+  if (!msg) return;
+  appendMessage(msg, "user-message");
+  chatInput.value = "";
+  const reply = await getAIReply(msg);
+  appendMessage(reply, "bot-message");
+}
+
+sendBtn.addEventListener("click", sendMessage);
+chatInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BC Roleplay - Staff</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .card {
+      background: #1f2937;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: scale(1.02); }
+    .card h2 { margin: 0; }
+    .details { display: none; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="departments.html">Departments</a></li>
+      <li><a href="rules.html">Rules</a></li>
+      <li><a href="apply.html">Apply</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="staff.html" class="active">Staff</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h1>👨‍💻 BC Roleplay Staff</h1>
+    <p>Meet the dedicated team that builds and maintains BC Roleplay.</p>
+  </header>
+
+  <!-- Staff Members -->
+  <section class="grid">
+    <div class="card">
+      <h2>👑 Head Moderator</h2>
+      <div class="details">
+        <p><strong>Lilly_Fox220</strong><br>
+        Leads the moderation team, ensures rules are enforced fairly, and helps maintain a safe and enjoyable environment for all players.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛡 Moderator</h2>
+      <div class="details">
+        <p><strong>Vacant</strong><br>
+        Assists in moderation, handles reports, and supports the Head Moderator in maintaining server rules.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🛠 Developer</h2>
+      <div class="details">
+        <p><strong>Lloyd P White</strong><br>
+        Oversees the website and game development, implements new features, and ensures smooth gameplay.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎨 Designer</h2>
+      <div class="details">
+        <p><strong>Vacant</strong><br>
+        Creates visual assets, UI design, and graphics for the community and in-game features.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 BC Roleplay Community. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Toggle card details safely
+    document.querySelectorAll('.card').forEach(card => {
+      const details = card.querySelector('.details');
+      card.addEventListener('click', () => {
+        if (!details) return;
+        details.style.display = (details.style.display === 'block') ? 'none' : 'block';
+      });
+    });
+
+    // Optional: Announcement modal logic
+    window.addEventListener("load", () => {
+      const modal = document.getElementById("announcement-modal");
+      const closeBtn = document.getElementById("close-announcement");
+      if (modal && closeBtn && !localStorage.getItem("announcementSeen")) {
+        modal.style.display = "flex";
+        closeBtn.addEventListener("click", () => {
+          modal.style.display = "none";
+          localStorage.setItem("announcementSeen", "true");
+        });
+      }
+    });
+  </script>
+</body>
+</html>
